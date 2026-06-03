@@ -1,5 +1,5 @@
 import {createContext} from "react";
-import type {ShmitterContextValue} from "./types";
+import type {ShmitterContextValue, StatsType} from "./types";
 
 export const ShmitterContext = createContext<ShmitterContextValue>({
     user: {
@@ -11,4 +11,7 @@ export const ShmitterContext = createContext<ShmitterContextValue>({
         following: 0,
     },
     changeAvatar: (url: string | null) => console.log('Avatar changed', url),
+    changeName: (name: string | null) => console.log(name),
+    changeStats: (statsType: StatsType, sum: number) => console.log(statsType, sum)
+
 });

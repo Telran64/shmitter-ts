@@ -3,7 +3,7 @@ import './App.css'
 import {ShmitterContext} from "./utils/context.ts";
 import Body from "./components/Body.tsx";
 import Navigation from "./components/Navigation.tsx";
-import type {Stats, User} from "./utils/types";
+import type {Stats, StatsType, User} from "./utils/types";
 
 
 function App() {
@@ -21,10 +21,19 @@ function App() {
     setUser(prevState => ({...prevState, avatar: url || prevState.avatar}));
   }
 
+    const changeName = (name: string | null) => {
+        setUser(prevState => ({...prevState, name: name || prevState.name}));
+    }
+
+    const changeStats = (statsType: StatsType, sum: number) => {
+        const res = stats[statsType] + sum;
+        setStats(prevState => ({...prevState, [statsType]: res < 0 ? 0 : res}));
+    }
+
   return (
       <div className={'app'}>
         <ShmitterContext value={{
-          user, stats, changeAvatar
+          user, stats, changeAvatar, changeName, changeStats
         }}>
           <Navigation/>
           <Body/>
